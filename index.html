@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>サロン口コミ返信メーカー</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: #101116;
+      color: #f7f3ee;
+      line-height: 1.7;
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero,
+    .section {
+      background: #1b1d27;
+      border: 1px solid #383b4a;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 50px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
+    p {
+      margin: 0;
+      color: #aaa4a0;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #383b4a;
+      background: #10121a;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #d8b46a;
+      box-shadow: 0 0 0 3px rgba(216,180,106,0.12);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-weight: bold;
+      font-size: 15px;
+      color: #17120a;
+      background: linear-gradient(135deg, #d8b46a, #f07f8f);
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #2a2d3a;
+      color: #fff;
+      border: 1px solid #383b4a;
+    }
+
+    .output {
+      white-space: pre-wrap;
+      background: #10121a;
+      border: 1px solid #383b4a;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .chip {
+      display: inline-block;
+      margin: 8px 6px 0 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #383b4a;
+      color: #aaa4a0;
+      font-size: 12px;
+    }
+
+    .notice {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(216,180,106,0.08);
+      border: 1px solid rgba(216,180,106,0.35);
+      color: #f5dfac;
+      font-size: 13px;
+    }
+
+    .history-card {
+      background: #242735;
+      border: 1px solid #383b4a;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 12px;
+      }
+
+      .grid,
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="hero">
+      <h1>サロン口コミ返信メーカー</h1>
+      <p>口コミを貼るだけで、美容室・サロン向けの自然な返信文を自動生成します。</p>
+      <span class="chip">美容室</span>
+      <span class="chip">口コミ返信</span>
+      <span class="chip">HotPepper / Google対応</span>
+      <span class="chip">担当者名入り</span>
+    </div>
+
+    <div class="section">
+      <h2>口コミ内容</h2>
+
+      <label for="review">お客様の口コミ</label>
+      <textarea id="review" placeholder="例：初めて伺いましたが、丁寧にカウンセリングしていただき理想通りのカラーになりました。家族にも褒められて嬉しいです。またお願いします！"></textarea>
+
+      <div class="grid">
+        <div>
+          <label for="customerType">お客様タイプ</label>
+          <select id="customerType">
+            <option value="初来店">初来店</option>
+            <option value="常連">常連</option>
+            <option value="数ヶ月ぶり">数ヶ月ぶり</option>
+            <option value="親子・家族">親子・家族</option>
+            <option value="紹介">紹介</option>
+            <option value="高評価">高評価</option>
+            <option value="クレーム気味">クレーム気味</option>
+            <option value="低評価">低評価</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="menu">メニュー</label>
+          <select id="menu">
+            <option value="お任せ">お任せ</option>
+            <option value="カット">カット</option>
+            <option value="カラー">カラー</option>
+            <option value="ブリーチカラー">ブリーチカラー</option>
+            <option value="インナーカラー">インナーカラー</option>
+            <option value="白髪ぼかし">白髪ぼかし</option>
+            <option value="縮毛矯正">縮毛矯正</option>
+            <option value="髪質改善">髪質改善</option>
+            <option value="TOKIOトリートメント">TOKIOトリートメント</option>
+            <option value="リタッチ">リタッチ</option>
+            <option value="前髪カット">前髪カット</option>
+            <option value="ヘアセット">ヘアセット</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="tone">返信トーン</label>
+          <select id="tone">
+            <option value="親しみ丁寧">親しみ丁寧</option>
+            <option value="しっかり丁寧">しっかり丁寧</option>
+            <option value="少しカジュアル">少しカジュアル</option>
+            <option value="上品">上品・高級感</option>
+            <option value="短め">短め</option>
+            <option value="長め">長め</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="kaomoji">顔文字</label>
+          <select id="kaomoji">
+            <option value="なし">なし</option>
+            <option value="少し">少し</option>
+            <option value="あり">あり</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="stylist">担当者名</label>
+          <input id="stylist" placeholder="例：RYUMA">
+        </div>
+
+        <div>
+          <label for="salon">サロン名</label>
+          <input id="salon" placeholder="任意">
+        </div>
+      </div>
+
+      <label for="extra">入れたい一言・補足</label>
+      <input id="extra" placeholder="例：色落ちも楽しめることを入れる / 家族に褒められたことに触れる">
+
+      <div class="buttons">
+        <button onclick="generate()">返信文を作る</button>
+        <button class="secondary" onclick="sample()">サンプル入力</button>
+        <button class="secondary" onclick="copyMain()">メイン返信をコピー</button>
+        <button class="secondary" onclick="copyAll()">全部コピー</button>
+      </div>
+
+      <div class="notice">
+        低評価・クレーム気味の場合は、言い訳を避け、お詫び・改善姿勢を中心に返信文を作ります。
+      </div>
+    </div>
+
+    <div class="section" id="result" style="display:none;">
+      <h2>生成結果</h2>
+
+      <label>メイン返信</label>
+      <div id="mainReply" class="output"></div>
+
+      <label>短め返信</label>
+      <div id="shortReply" class="output"></div>
+
+      <label>より丁寧な返信</label>
+      <div id="politeReply" class="output"></div>
+
+      <label>分析メモ</label>
+      <div id="memo" class="output"></div>
+    </div>
+
+    <div class="section">
+      <h2>保存履歴</h2>
+      <button class="secondary" onclick="clearHistory()">履歴削除</button>
+      <div id="history"></div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function hasAny(text, words) {
+      return words.some(word => text.includes(word));
+    }
+
+    function detectSignals(review) {
+      const signals = [];
+
+      if (hasAny(review, ["初めて", "初来店"])) signals.push("初来店");
+      if (hasAny(review, ["いつも", "毎回", "今回も"])) signals.push("常連");
+      if (hasAny(review, ["丁寧", "カウンセリング", "相談"])) signals.push("丁寧なカウンセリング");
+      if (hasAny(review, ["理想", "希望通り", "イメージ通り", "満足"])) signals.push("仕上がり満足");
+      if (hasAny(review, ["家族", "友達", "周り", "褒め"])) signals.push("周囲から好評");
+      if (hasAny(review, ["早い", "スピーディ", "時間"])) signals.push("スピード感");
+      if (hasAny(review, ["安い", "コスパ", "価格", "値段"])) signals.push("価格面");
+      if (hasAny(review, ["残念", "不満", "違う", "もう行かない", "待た", "雑", "不快"])) signals.push("不満・改善要望");
+      if (hasAny(review, ["妊娠", "体調", "入院", "久しぶり"])) signals.push("体調・事情への配慮");
+
+      return signals;
+    }
+
+    function menuPhrase(menu) {
+      const phrases = {
+        "カット": "扱いやすさや全体のバランスを見ながらカットさせていただきました",
+        "カラー": "髪の状態や雰囲気に合わせてカラーをご提案させていただきました",
+        "ブリーチカラー": "ブリーチ履歴やダメージを見ながら、できる限り綺麗に色味が出るよう施術させていただきました",
+        "インナーカラー": "インナーカラーの見え方や色落ちまで楽しめるよう意識して施術させていただきました",
+        "白髪ぼかし": "白髪を自然に馴染ませながら、伸びてきても気になりにくい仕上がりを意識しました",
+        "縮毛矯正": "クセの状態やダメージを見ながら、自然で扱いやすいストレートになるよう施術させていただきました",
+        "髪質改善": "髪の状態に合わせて、まとまりや手触りが良くなるよう髪質改善をさせていただきました",
+        "TOKIOトリートメント": "TOKIOトリートメントで、手触りやまとまりがより良くなるようケアさせていただきました",
+        "リタッチ": "根元の伸び具合に合わせて、全体と自然につながるようリタッチさせていただきました",
+        "前髪カット": "印象が変わりやすい前髪だからこそ、バランスを見ながら整えさせていただきました",
+        "ヘアセット": "大切なご予定に合わせて、崩れにくさと雰囲気を大切にセットさせていただきました",
+        "お任せ": "髪の状態やご希望に合わせて施術させていただきました"
+      };
+
+      return phrases[menu] || phrases["お任せ"];
+    }
+
+    function greeting(type) {
+      if (type === "常連") return "いつもご来店いただきありがとうございます！";
+      if (type === "数ヶ月ぶり") return "先日は久しぶりにご来店いただきありがとうございました！";
+      if (type === "親子・家族") return "先日はご家族でご来店いただきありがとうございました！";
+      if (type === "紹介") return "先日はご紹介でのご来店ありがとうございました！";
+      if (type === "クレーム気味" || type === "低評価") return "この度はご来店いただきありがとうございました。";
+      return "先日はご来店いただきありがとうございました！";
+    }
+
+    function closing(type, stylist, salon, kaomoji) {
+      const face = kaomoji === "あり" ? " ^_^" : kaomoji === "少し" ? "！" : "";
+      const name = stylist ? "\n\n担当 " + stylist : "";
+      const salonLine = salon ? "\n" + salon : "";
+
+      if (type === "クレーム気味" || type === "低評価") {
+        return "今後はより安心してお任せいただけるよう、技術・接客ともに見直してまいります。\n貴重なご意見をいただきありがとうございました。" + name + salonLine;
+      }
+
+      return "また髪の状態や季節に合わせて、より扱いやすく似合うスタイルをご提案させていただきます" + face + "\n次回のご来店も心よりお待ちしております。" + name + salonLine;
+    }
+
+    function adjustTone(text, tone) {
+      let result = text;
+
+      if (tone === "少しカジュアル") {
+        result = result.replaceAll("ありがとうございました。", "ありがとうございました！");
+        result = result.replaceAll("嬉しく思います。", "とても嬉しいです！");
+      }
+
+      if (tone === "上品") {
+        result = result.replaceAll("とても嬉しいです。", "大変嬉しく思います。");
+        result = result.replaceAll("とても嬉しいです！", "大変嬉しく思います。");
+        result = result.replaceAll("嬉しいです。", "嬉しく思います。");
+      }
+
+      if (tone === "短め") {
+        result = result.split("\n").filter(Boolean).slice(0, 5).join("\n");
+      }
+
+      if (tone === "長め") {
+        result = result.replace(
+          "次回のご来店も心よりお待ちしております。",
+          "ご自宅での扱いやすさや、色落ち・まとまりの変化なども次回ぜひお聞かせください。\n次回のご来店も心よりお待ちしております。"
+        );
+      }
+
+      return result;
+    }
+
+    function buildPositiveReply(review, type, menu, tone, stylist, salon, extra, kaomoji) {
+      const signals = detectSignals(review);
+      const parts = [];
+
+      parts.push(greeting(type));
+
+      if (signals.includes("仕上がり満足")) {
+        parts.push("仕上がりを気に入っていただけてとても嬉しいです。");
+      } else {
+        parts.push("嬉しい口コミをいただきありがとうございます。");
+      }
+
+      if (signals.includes("丁寧なカウンセリング")) {
+        parts.push("カウンセリングでは、なりたいイメージや髪のお悩みを共有しながら進めることを大切にしています。");
+      }
+
+      parts.push(menuPhrase(menu) + "。");
+
+      if (signals.includes("周囲から好評")) {
+        parts.push("ご家族や周りの方にも褒めていただけたとのことで、私もとても嬉しいです。");
+      }
+
+      if (signals.includes("スピード感")) {
+        parts.push("スピーディーさだけでなく、仕上がりのクオリティも大切にしながら施術させていただきました。");
+      }
+
+      if (signals.includes("価格面")) {
+        parts.push("価格面でもご満足いただけるよう、今後も丁寧な施術とご提案を心がけてまいります。");
+      }
+
+      if (signals.includes("体調・事情への配慮")) {
+        parts.push("体勢や体調面なども無理なく過ごしていただけるよう、今後も安心してお任せいただける空間づくりを大切にしてまいります。");
+      }
+
+      if (extra) {
+        parts.push(extra);
+      }
+
+      parts.push(closing(type, stylist, salon, kaomoji));
+
+      return adjustTone(parts.join("\n"), tone);
+    }
+
+    function buildNegativeReply(type, menu, tone, stylist, salon) {
+      const parts = [];
+
+      parts.push("この度はご来店いただきありがとうございました。");
+      parts.push("また、せっかくご来店いただいたにもかかわらず、ご満足いただける仕上がり・対応に至らず申し訳ございませんでした。");
+      parts.push("いただいたご意見を真摯に受け止め、カウンセリング時の共有や施術中の確認、仕上がりの擦り合わせを改めて見直してまいります。");
+
+      if (menu !== "お任せ") {
+        parts.push(menu + "に関しても、髪の状態やご希望のイメージをより丁寧に確認し、安心してお任せいただけるよう改善してまいります。");
+      }
+
+      parts.push(closing(type, stylist, salon, "なし"));
+
+      return adjustTone(parts.join("\n"), tone);
+    }
+
+    function makeShort(text) {
+      return text.split("\n").filter(Boolean).slice(0, 4).join("\n");
+    }
+
+    function makePolite(text, type) {
+      let result = text
+        .replaceAll("ありがとうございました！", "ありがとうございました。")
+        .replaceAll("とても嬉しいです！", "大変嬉しく思います。")
+        .replaceAll("とても嬉しいです。", "大変嬉しく思います。");
+
+      if (type !== "クレーム気味" && type !== "低評価") {
+        result += "\n\n今後もより一層ご満足いただけるよう、技術・接客ともに努めてまいります。";
+      }
+
+      return result;
+    }
+
+    function generate() {
+      const review = $("review").value.trim();
+      const type = $("customerType").value;
+      const menu = $("menu").value;
+      const tone = $("tone").value;
+      const kaomoji = $("kaomoji").value;
+      const stylist = $("stylist").value.trim();
+      const salon = $("salon").value.trim();
+      const extra = $("extra").value.trim();
+
+      if (!review) {
+        alert("口コミ内容を入れてください。");
+        return;
+      }
+
+      const signals = detectSignals(review);
+      const isNegative =
+        type === "クレーム気味" ||
+        type === "低評価" ||
+        signals.includes("不満・改善要望");
+
+      const main = isNegative
+        ? buildNegativeReply(type, menu, tone, stylist, salon)
+        : buildPositiveReply(review, type, menu, tone, stylist, salon, extra, kaomoji);
+
+      const short = makeShort(main);
+      const polite = makePolite(main, type);
+
+      const memo =
+        "【読み取った要素】\n" +
+        (signals.length ? signals.join(" / ") : "大きな特徴は少なめ") +
+        "\n\n【返信方針】\n" +
+        (isNegative
+          ? "不満・改善要望が含まれる可能性があるため、反論せず、お礼→お詫び→改善姿勢の順で構成。"
+          : "お礼→口コミ内容への具体的な反応→施術ポイント→次回提案の順で構成。") +
+        "\n\n【注意】\n実際の事実と違う内容は入れないこと。クレーム系は原因を決めつけず、責任転嫁に見える表現を避けること。";
+
+      $("mainReply").textContent = main;
+      $("shortReply").textContent = short;
+      $("politeReply").textContent = polite;
+      $("memo").textContent = memo;
+      $("result").style.display = "block";
+
+      saveHistory(review, main);
+      window.scrollTo({ top: $("result").offsetTop - 10, behavior: "smooth" });
+    }
+
+    function sample() {
+      $("review").value = "初めて伺いましたが、丁寧にカウンセリングしていただき理想通りのカラーになりました。家族にも褒められて嬉しいです。またお願いします！";
+      $("customerType").value = "初来店";
+      $("menu").value = "カラー";
+      $("tone").value = "親しみ丁寧";
+      $("kaomoji").value = "少し";
+      $("stylist").value = "RYUMA";
+      $("salon").value = "";
+      $("extra").value = "色落ちも楽しめるようにしたことを入れる";
+    }
+
+    async function copyText(text) {
+      if (!text) {
+        alert("先に返信文を作ってください。");
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("コピーしました。");
+      } catch (e) {
+        alert("コピーできなかったので、文章を長押ししてコピーしてください。");
+      }
+    }
+
+    function copyMain() {
+      copyText($("mainReply").textContent);
+    }
+
+    function copyAll() {
+      const text =
+        "【メイン返信】\n" +
+        $("mainReply").textContent +
+        "\n\n【短め返信】\n" +
+        $("shortReply").textContent +
+        "\n\n【丁寧返信】\n" +
+        $("politeReply").textContent +
+        "\n\n【分析メモ】\n" +
+        $("memo").textContent;
+
+      copyText(text);
+    }
+
+    function saveHistory(review, reply) {
+      const history = JSON.parse(localStorage.getItem("salon_review_history") || "[]");
+
+      history.unshift({
+        date: new Date().toLocaleString("ja-JP"),
+        review,
+        reply
+      });
+
+      localStorage.setItem("salon_review_history", JSON.stringify(history.slice(0, 10)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const history = JSON.parse(localStorage.getItem("salon_review_history") || "[]");
+      const box = $("history");
+
+      if (!history.length) {
+        box.innerHTML = "<p>まだ履歴はありません。</p>";
+        return;
+      }
+
+      box.innerHTML = history.map((item, index) => `
+        <div class="history-card">
+          <b>${item.date}</b>
+          <p>${item.review.slice(0, 80)}${item.review.length > 80 ? "..." : ""}</p>
+          <button class="secondary" onclick="loadHistory(${index})">表示する</button>
+        </div>
+      `).join("");
+    }
+
+    function loadHistory(index) {
+      const history = JSON.parse(localStorage.getItem("salon_review_history") || "[]");
+      const item = history[index];
+
+      if (!item) return;
+
+      $("mainReply").textContent = item.reply;
+      $("shortReply").textContent = makeShort(item.reply);
+      $("politeReply").textContent = makePolite(item.reply, "高評価");
+      $("memo").textContent = "保存履歴から表示しています。";
+      $("result").style.display = "block";
+
+      window.scrollTo({ top: $("result").offsetTop - 10, behavior: "smooth" });
+    }
+
+    function clearHistory() {
+      if (!confirm("履歴を全部消しますか？")) return;
+      localStorage.removeItem("salon_review_history");
+      renderHistory();
+    }
+
+    renderHistory();
+  </script>
+</body>
+</html>
